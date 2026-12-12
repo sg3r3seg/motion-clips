@@ -1,15 +1,51 @@
-# Motion Clips
+# MOTION CLIPS — FEATURE EXPANSION
 
-עורך Motion Graphics מבוסס AI: 15 אפקטים, עברית ואנגלית, בלי After Effects.
+שדרג את פרויקט Motion Clips הקיים בלי לפגוע בפיצ'רים שכבר עובדים.
 
-**👈 [איך לערוך עם קלוד אפקטים עם סקיל החדש](%D7%90%D7%99%D7%9A%20%D7%9C%D7%A2%D7%A8%D7%95%D7%9A%20%D7%A2%D7%9D%20%D7%A7%D7%9C%D7%95%D7%93%20%D7%90%D7%A4%D7%A7%D7%98%D7%99%D7%9D%20%D7%A2%D7%9D%20%D7%A1%D7%A7%D7%99%D7%9C%20%D7%94%D7%97%D7%93%D7%A9.md)** — הפקודה ומשפטים מוכנים להעתקה
+## מטרת השדרוג
+להפוך את Motion Clips למערכת AI מקצועית ליצירת Motion Graphics ואפקטים לסרטונים.
 
-מדריכים: [עברית](references/HE.md) · [English](references/EN.md)
+## פיצ'רים חדשים
 
-    npm install
-    node scripts/cli.js make gaming-intro --text "SHAYGAMER" --size vertical
+1. Gaming Intro Generator
+2. Cinematic Transitions
+3. Advanced Text Animation
+4. Hebrew RTL Typography
+5. English Typography
+6. TikTok Effects (9:16)
+7. YouTube Effects (16:9)
+8. Shorts & Reels Templates
+9. Animated Subtitles
+10. Logo Animation
+11. Glitch & RGB Effects
+12. Camera Zoom & Shake
+13. Background Animation
+14. Sound Effects Synchronization
+15. Custom Effects Builder
 
-- פקודה ב-Claude Code: `/motion-clips`
-- התקנה ב-Windows: `install.bat`
-- אפקטים: [עברית](references/EFFECTS_HE.md) · [English](references/EFFECTS_EN.md)
-- בדיקות: `npm test`
+## אינטגרציה עם Claude Code
+- הפקודה הראשית: /motion-clips
+- הבנת הוראות בעברית ובאנגלית.
+- יצירת אפקטים לפי תיאור חופשי.
+- אפשרות לערוך סרטונים קיימים.
+- שמירת תבניות לשימוש חוזר.
+
+## דרישות
+- תמיכה מלאה ב-Windows.
+- התקנה באמצעות install.bat.
+- שמירה על מבנה הפרויקט הקיים.
+- npm test חייב לעבור.
+- תיעוד בעברית ובאנגלית.
+- לא לדרוש After Effects.
+- לבדוק שכל האפקטים באמת עובדים ולא רק קיימים בתיעוד.
+
+## בדיקות סופיות
+1. בדוק את כל 15 האפקטים הקיימים.
+2. בדוק את כל הפיצ'רים החדשים.
+3. בדוק עברית, RTL ואנגלית.
+4. בדוק יצוא סרטונים.
+5. תקן שגיאות.
+6. הפק סרטון הדגמה.
+7. הצג דוח בדיקות והתקנה.
+
+אל תמחק קוד קיים ואל תחליף פיצ'רים עובדים ללא צורך.
