@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
-import { pathToFileURL } from 'node:url';
+import { pathToFileURL, fileURLToPath } from 'node:url';
 import { render, findFfmpeg, launchBrowser, ROOT, SIZES, FORMATS } from './lib/render.js';
 import { makeSvg } from './lib/svg.js';
 
@@ -20,6 +20,7 @@ Options:
   --size horizontal|vertical|square|WxH               --fps 24|30|60
   --duration <sec>            --format mp4,gif,webm,png,svg
   --transparent               רקע שקוף (webm/png/gif)
+  --style <name>              סגנון מעבר: whip|zoom|spin (טיקטוק), light-wipe|dip (קולנועי)
   --over video.mp4            הלבשה על סרטון קיים      --audio music.mp3
   --gif-width 720             --out output/name`;
 
@@ -77,7 +78,7 @@ async function produce(job, base = process.cwd()) {
 async function main() {
   const str = { type: 'string' };
   const { values: o, positionals: [cmd, a, b] } = parseArgs({ allowPositionals: true, options: {
-    text: str, sub: str, logo: str, 'image-a': str, 'image-b': str, color: str, color2: str, size: str, fps: str,
+    text: str, sub: str, logo: str, 'image-a': str, 'image-b': str, color: str, color2: str, style: str, size: str, fps: str,
     duration: str, format: str, over: str, audio: str, out: str, 'gif-width': str, transparent: { type: 'boolean' }, help: { type: 'boolean' },
   } });
   if (o.help || !cmd) return console.log(HELP);
@@ -96,7 +97,7 @@ async function main() {
     if (o.duration && !(duration > 0 && duration <= 120)) throw new Error('duration must be between 0 and 120 seconds');
     const out = path.resolve(o.out || path.join('output', `${a}-${width}x${height}-${Date.now()}`)).replace(/\.(mp4|gif|webm|svg)$/i, '');
     const files = await produce({
-      scenes: [{ template: a, duration, params: { text: o.text, sub: o.sub, logo: o.logo, imageA: o['image-a'], imageB: o['image-b'], color: o.color, color2: o.color2 } }],
+      scenes: [{ template: a, duration, params: { text: o.text, sub: o.sub, logo: o.logo, imageA: o['image-a'], imageB: o['image-b'], color: o.color, color2: o.color2, style: o.style } }],
       width, height, fps: Number(o.fps || 30), formats: (o.format || 'mp4').split(','), out,
       transparent: o.transparent, over: o.over, audio: o.audio, gifWidth: o['gif-width'] && Number(o['gif-width']),
     });
@@ -114,4 +115,6 @@ async function main() {
   } else console.log(HELP);
 }
 
-main().catch(e => { console.error('✖', e.message); process.exit(1); });
+// realpath: npm link / Windows shims point here through a link
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url)))
+  main().catch(e => { console.error('✖', e.message); process.exit(1); });
