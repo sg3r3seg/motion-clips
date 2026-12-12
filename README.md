@@ -8,3 +8,8 @@
 
     npm install
     node scripts/cli.js make gaming-intro --text "SHAYGAMER" --size vertical
+
+- פקודה ב-Claude Code: `/motion-clips`
+- התקנה ב-Windows: `install.bat`
+- אפקטים: [עברית](references/EFFECTS_HE.md) · [English](references/EFFECTS_EN.md)
+- בדיקות: `npm test`
