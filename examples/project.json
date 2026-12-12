@@ -1,0 +1,11 @@
+{
+  "size": "vertical",
+  "fps": 30,
+  "formats": ["mp4"],
+  "out": "output/my-project",
+  "scenes": [
+    { "template": "gaming-intro", "duration": 4, "params": { "text": "SHAYGAMER", "sub": "מתחילים לשחק!" } },
+    { "template": "text-animation", "duration": 3, "transition": "slide", "params": { "text": "היום: אתגר חדש", "sub": "New challenge" } },
+    { "template": "subscribe", "duration": 4, "transition": "zoom", "params": { "text": "SHAYGAMER 2" } }
+  ]
+}

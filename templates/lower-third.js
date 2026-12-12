@@ -4,16 +4,17 @@ export default {
   create(env, R) {
     const { ctx, W, H, u, D, params: p } = env, { gsap } = window;
     const rtl = R.isRTL(p.text), s = { bar: 0, box: 0, t1: 0, t2: 0 };
+    const k = Math.min(1, D / 4); // compress for short clips
     const tl = gsap.timeline({ paused: true })
       .to(s, { bar: 1, duration: .35, ease: 'power3.out' }, .3)
       .to(s, { box: 1, duration: .6, ease: 'expo.out' }, .55)
       .to(s, { t1: 1, duration: .5, ease: 'power2.out' }, .8)
       .to(s, { t2: 1, duration: .5, ease: 'power2.out' }, 1)
-      .to(s, { t1: 0, t2: 0, duration: .3 }, D - .9)
-      .to(s, { box: 0, duration: .4, ease: 'expo.in' }, D - .7)
-      .to(s, { bar: 0, duration: .25 }, D - .3);
+      .to(s, { t1: 0, t2: 0, duration: .3 }, D / k - .9)
+      .to(s, { box: 0, duration: .4, ease: 'expo.in' }, D / k - .7)
+      .to(s, { bar: 0, duration: .25 }, D / k - .3);
     return { draw(t) {
-      tl.time(t);
+      tl.time(t / k);
       R.background(env, ['#23304a', '#0b0f1a']);
       const w = Math.min(900 * u, W * .86), h = 210 * u, m = 80 * u, y = H * (H > W ? .7 : .74);
       // mirrored layout for Hebrew: anchored on the right

@@ -11,7 +11,7 @@ export default {
     return { draw(t) {
       R.background(env, ['#10101c', '#020204']);
       const rnd = R.rng(100 + Math.floor(t * 14));
-      const hit = rnd() < .45 || t < .5 || t > D - .5, k = hit ? (rnd() * 34 + 6) * u : 2 * u;
+      const hit = rnd() < .35 || t % .9 < .28 || t > D - .5, k = hit ? (rnd() * 34 + 6) * u : 2 * u;
       ctx.globalAlpha = R.prog(t, 0, .2) * (1 - R.prog(t, D - .2, .2));
       ctx.globalCompositeOperation = 'lighter';
       ctx.drawImage(a, -k, 0); ctx.drawImage(b, k, 0);
