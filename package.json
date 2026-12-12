@@ -1,0 +1,26 @@
+{
+  "name": "motion-clips",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI motion graphics engine (Hebrew/English)",
+  "scripts": {
+    "test": "node tests/run.js",
+    "mc": "node scripts/cli.js"
+  },
+  "dependencies": {
+    "playwright": "^1.63.0",
+    "gsap": "^3.13.0",
+    "three": "^0.180.0",
+    "@fontsource/heebo": "^5.0.0",
+    "@fontsource/rubik": "^5.0.0",
+    "@fontsource/secular-one": "^5.0.0"
+  },
+  "bin": {
+    "motion-clips": "scripts/cli.js"
+  },
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
