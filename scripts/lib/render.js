@@ -12,7 +12,7 @@ const MIME = { '.js': 'text/javascript', '.woff2': 'font/woff2' };
 
 export function findFfmpeg() {
   const bin = process.env.FFMPEG_PATH || 'ffmpeg';
-  if (spawnSync(bin, ['-version']).status !== 0) throw new Error('FFmpeg not found. Windows: winget install Gyan.FFmpeg (then open a new terminal), or set FFMPEG_PATH.');
+  if (spawnSync(bin, ['-version']).status !== 0) throw new Error('FFmpeg not found. Windows: winget install Gyan.FFmpeg (then open a new terminal). Mac: brew install ffmpeg. Or set FFMPEG_PATH.');
   return bin;
 }
 
