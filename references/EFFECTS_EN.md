@@ -105,3 +105,27 @@ Between two images or cards (--style whip|zoom|spin). Default length: 3s.
 motion-clips make tiktok-transition --out output/tiktok-transition
 ```
 
+
+## Boss Entrance - `boss-entrance`
+
+```
+motion-clips make boss-entrance --text "הבוס הגדול" --sub "אזהרה" --out output/boss-entrance
+```
+
+## Lucky Wheel - `lucky-wheel`
+
+```
+motion-clips make lucky-wheel --sub "פרס,אתגר,שאלה,מתנה" --out output/lucky-wheel
+```
+
+## Live Poll - `live-poll`
+
+```
+motion-clips make live-poll --text "מה משחקים?" --sub "מיינקראפט:60,פורטנייט:40" --out output/live-poll
+```
+
+## New Follower Alert - `new-follower`
+
+```
+motion-clips make new-follower --text "נועה" --sub "עוקב חדש!" --out output/new-follower
+```

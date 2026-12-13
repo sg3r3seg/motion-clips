@@ -105,3 +105,27 @@ motion-clips make text-animation --out output/text-animation
 motion-clips make tiktok-transition --out output/tiktok-transition
 ```
 
+
+## כניסת בוס - `boss-entrance`
+
+```
+motion-clips make boss-entrance --text "הבוס הגדול" --sub "אזהרה" --out output/boss-entrance
+```
+
+## גלגל המזל - `lucky-wheel`
+
+```
+motion-clips make lucky-wheel --sub "פרס,אתגר,שאלה,מתנה" --out output/lucky-wheel
+```
+
+## סקר חי - `live-poll`
+
+```
+motion-clips make live-poll --text "מה משחקים?" --sub "מיינקראפט:60,פורטנייט:40" --out output/live-poll
+```
+
+## התראת עוקב חדש - `new-follower`
+
+```
+motion-clips make new-follower --text "נועה" --sub "עוקב חדש!" --out output/new-follower
+```

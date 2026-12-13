@@ -1,6 +1,6 @@
 ---
 name: motion-clips
-description: Motion Clips - AI motion graphics editor (Hebrew by default, English too). Creates videos with code instead of After Effects - intros, logo reveals, text/kinetic typography, glitch, neon, particles, gaming intros, subscribe animations, TikTok/cinematic transitions, lower thirds, 3D, motion backgrounds, HUD. Exports MP4, GIF, WebM, SVG, PNG sequence. Use when asked to create a video, animation, intro, outro or motion graphic (סרטון, אנימציה, פתיח, סיומת, מעבר, לוגו מונפש).
+description: Motion Clips - AI motion graphics editor (Hebrew by default, English too). Creates videos with code instead of After Effects - intros, logo reveals, text/kinetic typography, glitch, neon, particles, gaming intros, subscribe animations, TikTok/cinematic transitions, lower thirds, 3D, motion backgrounds, HUD, boss entrance, lucky wheel, live poll, new follower alert. Exports MP4, GIF, WebM, SVG, PNG sequence. Use when asked to create a video, animation, intro, outro or motion graphic (סרטון, אנימציה, פתיח, סיומת, מעבר, לוגו מונפש).
 ---
 
 # Motion Clips
