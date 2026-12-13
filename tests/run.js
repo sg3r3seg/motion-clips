@@ -65,7 +65,7 @@ await test('CLI project: scenes + transitions + SVG + overlay', () => {
   run('make', 'lower-third', '--size', '640x360', '--duration', '2', '--over', 'base.mp4', '--out', 'overlay');
   assert(+probe(path.join(out, 'overlay.mp4')).nb_read_frames > 50, 'overlay failed');
 });
-await test('all 15 effects draw in 3 sizes, deterministic', async () => {
+await test('all 19 effects draw in 3 sizes, deterministic', async () => {
   const br = await launchBrowser(); let n = 0;
   try {
     for (const t of await templates()) for (const o of ['horizontal', 'vertical', 'square']) {
@@ -78,7 +78,7 @@ await test('all 15 effects draw in 3 sizes, deterministic', async () => {
       await page.close(); n++;
     }
   } finally { await br.close(); }
-  assert(n === 45, `only ${n}`); return `${n} combinations`;
+  assert(n === 57, `only ${n}`); return `${n} combinations`;
 });
 console.log(failed ? `\n${failed} FAILED` : '\nALL TESTS PASSED');
 process.exit(failed ? 1 : 0);
