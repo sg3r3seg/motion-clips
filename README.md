@@ -1,67 +1,90 @@
-## התקנה בפקודה אחת / One-line install
+# Motion Clips
+
+**סרטוני אנימציה מבקשה במילים, בעברית ובאנגלית.** סקיל ל-Claude Code שיוצר פתיחים, טקסט מונפש, מעברים ואפקטים בעזרת קוד, בלי After Effects.
+
+[אתר הפרויקט](https://motion-clips.onrender.com) · [English](#english)
+
+## התקנה
+
+נדרשים: Claude Code, [Node.js](https://nodejs.org) 18 ומעלה ו-[FFmpeg](https://ffmpeg.org/download.html).
 
 ```
 npx skills add sg3r3seg/motion-clips -g -a claude-code
 ```
 
-ואז ב-Claude Code / then in Claude Code:
+בשימוש הראשון ייתכן שקלוד יתקין את התלויות (`npm install` ודפדפן Chromium).
+
+התקנה מלאה כולל התלויות:
+
+- **Windows:** [מורידים ZIP](https://github.com/sg3r3seg/motion-clips/archive/HEAD.zip), מחלצים ומפעילים את `install.bat`.
+- **Mac:** `curl -fsSL https://raw.githubusercontent.com/sg3r3seg/motion-clips/HEAD/install-mac.sh | bash`
+
+## שימוש
+
+ב-Claude Code כותבים מה רוצים:
 
 ```
 /motion-clips פתיח גיימינג אנכי עם הטקסט SHAYGAMER
 ```
 
-נדרשים / Requires: Claude Code, Node.js 18+, FFmpeg.
+## האפקטים
 
----
+| אפקט | מזהה |
+|---|---|
+| פתיח גיימינג | `gaming-intro` |
+| פתיח קולנועי | `intro-cinematic` |
+| חשיפת לוגו | `logo-reveal` |
+| אנימציית טקסט | `text-animation` |
+| טיפוגרפיה קינטית | `kinetic` |
+| תלת-ממד | `3d-title` |
+| גליץ׳ | `glitch` |
+| ניאון | `neon` |
+| חלקיקים | `particles` |
+| גרפיקת HUD | `hud` |
+| רקע בתנועה | `motion-bg` |
+| כותרת תחתונה | `lower-third` |
+| מעברי טיקטוק | `tiktok-transition` |
+| מעבר קולנועי | `cinematic-transition` |
+| הרשמה לערוץ | `subscribe` |
+| עוקב חדש | `new-follower` |
+| כניסת בוס | `boss-entrance` |
+| גלגל המזל | `lucky-wheel` |
+| סקר חי | `live-poll` |
 
-# MOTION CLIPS — FEATURE EXPANSION
+פרטים ודוגמאות: [EFFECTS_HE.md](references/EFFECTS_HE.md).
 
-שדרג את פרויקט Motion Clips הקיים בלי לפגוע בפיצ'רים שכבר עובדים.
+## שימוש ישיר מהטרמינל
 
-## מטרת השדרוג
-להפוך את Motion Clips למערכת AI מקצועית ליצירת Motion Graphics ואפקטים לסרטונים.
+מתוך תיקיית הסקיל:
 
-## פיצ'רים חדשים
+```
+node scripts/cli.js doctor
+node scripts/cli.js list
+node scripts/cli.js make gaming-intro --text "SHAYGAMER" --sub "מתחילים!" --size vertical --out output/intro
+```
 
-1. Gaming Intro Generator
-2. Cinematic Transitions
-3. Advanced Text Animation
-4. Hebrew RTL Typography
-5. English Typography
-6. TikTok Effects (9:16)
-7. YouTube Effects (16:9)
-8. Shorts & Reels Templates
-9. Animated Subtitles
-10. Logo Animation
-11. Glitch & RGB Effects
-12. Camera Zoom & Shake
-13. Background Animation
-14. Sound Effects Synchronization
-15. Custom Effects Builder
+| אפשרות | ערכים |
+|---|---|
+| `--size` | `horizontal`, `vertical`, `square`, `WxH` |
+| `--format` | `mp4`, `gif`, `webm`, `png` (רצף תמונות), `svg` (בחלק מהאפקטים) |
+| `--color`, `--color2` | למשל `"#00e5ff"` |
+| `--logo` | קובץ תמונה |
+| `--over` | הלבשה על סרטון קיים |
+| `--audio` | הוספת מוזיקה |
+| `--transparent` | רקע שקוף (`webm`, `png`, `gif`) |
 
-## אינטגרציה עם Claude Code
-- הפקודה הראשית: /motion-clips
-- הבנת הוראות בעברית ובאנגלית.
-- יצירת אפקטים לפי תיאור חופשי.
-- אפשרות לערוך סרטונים קיימים.
-- שמירת תבניות לשימוש חוזר.
+## English
 
-## דרישות
-- תמיכה מלאה ב-Windows.
-- התקנה באמצעות install.bat.
-- שמירה על מבנה הפרויקט הקיים.
-- npm test חייב לעבור.
-- תיעוד בעברית ובאנגלית.
-- לא לדרוש After Effects.
-- לבדוק שכל האפקטים באמת עובדים ולא רק קיימים בתיעוד.
+Motion Clips is a Claude Code skill that renders motion graphics from a plain-language request, in Hebrew or English. It has 19 effects and exports MP4, GIF, WebM, PNG sequences and SVG (some effects).
 
-## בדיקות סופיות
-1. בדוק את כל 15 האפקטים הקיימים.
-2. בדוק את כל הפיצ'רים החדשים.
-3. בדוק עברית, RTL ואנגלית.
-4. בדוק יצוא סרטונים.
-5. תקן שגיאות.
-6. הפק סרטון הדגמה.
-7. הצג דוח בדיקות והתקנה.
+Requires Claude Code, Node.js 18+ and FFmpeg.
 
-אל תמחק קוד קיים ואל תחליף פיצ'רים עובדים ללא צורך.
+```
+npx skills add sg3r3seg/motion-clips -g -a claude-code
+```
+
+Then, in Claude Code: `/motion-clips vertical gaming intro with the text SHAYGAMER`. Effect reference: [EFFECTS_EN.md](references/EFFECTS_EN.md).
+
+## License
+
+[MIT](LICENSE). Third-party components (GSAP, Three.js, Playwright, fonts, FFmpeg) keep their own licences.
