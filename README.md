@@ -1,3 +1,19 @@
+## התקנה בפקודה אחת / One-line install
+
+```
+npx skills add sg3r3seg/motion-clips -g -a claude-code
+```
+
+ואז ב-Claude Code / then in Claude Code:
+
+```
+/motion-clips פתיח גיימינג אנכי עם הטקסט SHAYGAMER
+```
+
+נדרשים / Requires: Claude Code, Node.js 18+, FFmpeg.
+
+---
+
 # MOTION CLIPS — FEATURE EXPANSION
 
 שדרג את פרויקט Motion Clips הקיים בלי לפגוע בפיצ'רים שכבר עובדים.
