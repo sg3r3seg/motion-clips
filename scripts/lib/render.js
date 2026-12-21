@@ -1,4 +1,5 @@
 import { chromium } from 'playwright';
+import ffmpegStatic from 'ffmpeg-static';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -11,7 +12,7 @@ export const FORMATS = ['mp4', 'gif', 'webm', 'png', 'svg'];
 const MIME = { '.js': 'text/javascript', '.woff2': 'font/woff2' };
 
 export function findFfmpeg() {
-  const bin = process.env.FFMPEG_PATH || 'ffmpeg';
+  const bin = process.env.FFMPEG_PATH || ffmpegStatic || 'ffmpeg';
   if (spawnSync(bin, ['-version']).status !== 0) throw new Error('FFmpeg not found. Windows: winget install Gyan.FFmpeg (then open a new terminal). Mac: brew install ffmpeg. Or set FFMPEG_PATH.');
   return bin;
 }
