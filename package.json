@@ -13,7 +13,8 @@
     "three": "^0.180.0",
     "@fontsource/heebo": "^5.0.0",
     "@fontsource/rubik": "^5.0.0",
-    "@fontsource/secular-one": "^5.0.0"
+    "@fontsource/secular-one": "^5.0.0",
+    "ffmpeg-static": "^5.2.0"
   },
   "bin": {
     "motion-clips": "scripts/cli.js"
