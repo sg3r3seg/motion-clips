@@ -16,16 +16,68 @@
     "appId": "com.motionclips.desktop",
     "productName": "CLIPS MOTION",
     "asar": true,
-    "files": ["main.cjs", "preload.cjs", "index.html", "renderer.js", "styles.css", "package.json"],
-    "extraResources": [
-      { "from": "../scripts", "to": "motion-clips-engine/scripts" },
-      { "from": "../templates", "to": "motion-clips-engine/templates" },
-      { "from": "../node_modules", "to": "motion-clips-engine/node_modules" },
-      { "from": "../davinci-resolve", "to": "motion-clips-engine/davinci-resolve" }
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "index.html",
+      "renderer.js",
+      "styles.css",
+      "package.json"
     ],
-    "directories": { "output": "release" },
-    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },
-    "mac": { "target": [{ "target": "dmg", "arch": ["x64", "arm64"] }] },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true }
+    "extraResources": [
+      {
+        "from": "../package-lock.json",
+        "to": "motion-clips-engine/package-lock.json"
+      },
+      {
+        "from": "../package.json",
+        "to": "motion-clips-engine/package.json"
+      },
+      {
+        "from": "../scripts",
+        "to": "motion-clips-engine/scripts"
+      },
+      {
+        "from": "../templates",
+        "to": "motion-clips-engine/templates"
+      },
+      {
+        "from": "../node_modules",
+        "to": "motion-clips-engine/node_modules"
+      },
+      {
+        "from": "../davinci-resolve",
+        "to": "motion-clips-engine/davinci-resolve"
+      }
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
   }
 }
