@@ -1,0 +1,23 @@
+{
+  "name": "clips-motion-desktop",
+  "version": "1.0.0",
+  "description": "CLIPS MOTION desktop app for Motion Clips and DaVinci Resolve",
+  "main": "main.cjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.motionclips.desktop",
+    "productName": "CLIPS MOTION",
+    "files": ["main.cjs", "preload.cjs", "index.html", "renderer.js", "styles.css"],
+    "directories": { "output": "release" },
+    "win": { "target": "nsis" },
+    "mac": { "target": "dmg" }
+  }
+}
