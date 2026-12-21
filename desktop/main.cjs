@@ -10,6 +10,7 @@ const ENGINE_ROOT = app.isPackaged
 const CLI = path.join(ENGINE_ROOT, 'scripts', 'cli.js');
 const BRIDGE = path.join(ENGINE_ROOT, 'davinci-resolve', 'scripts', 'import_to_resolve.py');
 const OUTPUT_DIR = path.join(app.getPath('videos'), 'CLIPS MOTION');
+const BROWSER_DIR = app.isPackaged ? path.join(process.resourcesPath, 'playwright-browsers') : path.join(DEV_ROOT, '.playwright-browsers');
 const EFFECTS = [
   ['3d-title','כותרת תלת־ממד'],['boss-entrance','כניסת בוס'],['cinematic-transition','מעבר קולנועי'],
   ['gaming-intro','פתיח גיימינג'],['glitch','גליץ׳'],['hud','ממשק HUD'],['intro-cinematic','פתיח קולנועי'],
@@ -33,7 +34,7 @@ function run(command, args, cwd, extraEnv = {}) {
   return new Promise(resolve => {
     const child = spawn(command, args, {
       cwd, windowsHide: true,
-      env: { ...process.env, ...extraEnv }
+      env: { ...process.env, ...extraEnv, ...(app.isPackaged ? { PLAYWRIGHT_BROWSERS_PATH: BROWSER_DIR } : {}) }
     });
     let out = '', err = '';
     child.stdout.on('data', d => out += d.toString());
