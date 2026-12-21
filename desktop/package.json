@@ -48,6 +48,10 @@
       {
         "from": "../davinci-resolve",
         "to": "motion-clips-engine/davinci-resolve"
+      },
+      {
+        "from": "../.playwright-browsers",
+        "to": "playwright-browsers"
       }
     ],
     "directories": {
