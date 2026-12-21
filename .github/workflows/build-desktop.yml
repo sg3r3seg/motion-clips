@@ -1,0 +1,61 @@
+name: Build CLIPS MOTION Desktop
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/davinci-resolve-bridge
+    paths:
+      - "desktop/**"
+      - "scripts/**"
+      - "templates/**"
+      - "package.json"
+      - ".github/workflows/build-desktop.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            platform: windows
+            arch: x64
+          - os: macos-13
+            platform: macos
+            arch: x64
+          - os: macos-14
+            platform: macos
+            arch: arm64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Get source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install engine dependencies
+        run: npm install
+      - name: Install Chromium for Playwright
+        shell: bash
+        run: |
+          mkdir -p .playwright-browsers
+          PLAYWRIGHT_BROWSERS_PATH="$PWD/.playwright-browsers" npx playwright install chromium
+      - name: Install desktop dependencies
+        working-directory: desktop
+        run: npm install
+      - name: Build installer
+        working-directory: desktop
+        run: npm run dist -- --${{ matrix.platform }} --${{ matrix.arch }}
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: clips-motion-${{ matrix.platform }}-${{ matrix.arch }}
+          path: desktop/release/*
+          if-no-files-found: error
+          retention-days: 14
