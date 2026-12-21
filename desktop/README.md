@@ -4,7 +4,7 @@
 
 ## דרישות פיתוח
 - Node.js 20 ומעלה
-- FFmpeg זמין ב-PATH
+- FFmpeg (בגרסת Desktop, חבילת ffmpeg-static מותקנת עם מנוע הפרויקט)
 - התקנת תלויות בשורש המאגר: `npm install`
 - התקנת Chromium של Playwright: `npx playwright install chromium`
 
@@ -36,7 +36,7 @@ npm run dist
 ## מגבלות שחשוב להכיר
 - תצוגת ה-Preview בממשק היא כרגע המחשה של הטקסט והצבע, לא ניגון חי של האפקט המרונדר.
 - חיבור Resolve דורש DaVinci Resolve פתוח, Python זמין, ואת מודול הסקריפטים של Blackmagic מותקן ונגיש. לא נבדק מול התקנת Resolve אמיתית.
-- FFmpeg ו-Chromium של Playwright חייבים להיות זמינים במחשב. הם אינם כלולים עדיין במתקין.
+- תהליך הבנייה מוריד Chromium של Playwright ומוסיף אותו למשאבי המתקין. יש לוודא שהרצת GitHub Actions מסתיימת בהצלחה.
 - הממשק מציג את כל 19 האפקטים, אבל פרמטרים ייחודיים לכל אפקט, ציר זמן פנימי ועריכת keyframes עדיין אינם ממומשים.
 - עדיין לא נוצרו קובצי EXE או DMG. יש להריץ את תהליך הבנייה ולבדוק את המתקינים על Windows ו-Mac.
 
