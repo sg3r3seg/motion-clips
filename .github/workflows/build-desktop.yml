@@ -28,7 +28,7 @@ jobs:
             platform: mac
             arch: x64
           - os: macos-14
-            platform: macos
+            platform: mac
             arch: arm64
     runs-on: ${{ matrix.os }}
     steps:
