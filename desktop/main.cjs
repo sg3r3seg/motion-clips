@@ -2,6 +2,7 @@ const { app, BrowserWindow, ipcMain, dialog, shell } = require('electron');
 const path = require('node:path');
 const fs = require('node:fs');
 const { spawn } = require('node:child_process');
+const { pathToFileURL } = require('node:url');
 
 const DEV_ROOT = path.resolve(__dirname, '..');
 const ENGINE_ROOT = app.isPackaged
@@ -61,7 +62,7 @@ ipcMain.handle('render-effect', async (_e, data) => {
   if (data.logo) args.push('--logo',data.logo);
   const result = await run(process.execPath,args,ENGINE_ROOT,{ELECTRON_RUN_AS_NODE:'1'});
   const video = out + '.mp4';
-  return {...result,video:fs.existsSync(video)?video:null};
+  return {...result,video:fs.existsSync(video)?video:null,videoUrl:fs.existsSync(video)?pathToFileURL(video).href:null};
 });
 ipcMain.handle('import-resolve', async (_e, video) => {
   if (!video || !fs.existsSync(video)) return {ok:false,log:'לא נמצא קובץ הווידאו'};
