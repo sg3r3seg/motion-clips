@@ -41,6 +41,13 @@ jobs:
           cache: npm
       - name: Install engine dependencies
         run: npm install
+      - name: Run engine tests and desktop syntax checks
+        shell: bash
+        run: |
+          npm test
+          node --check desktop/main.cjs
+          node --check desktop/preload.cjs
+          node --input-type=module --check < desktop/renderer.js
       - name: Install Chromium for Playwright
         shell: bash
         run: |
