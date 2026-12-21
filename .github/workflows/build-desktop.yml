@@ -22,10 +22,10 @@ jobs:
       matrix:
         include:
           - os: windows-latest
-            platform: windows
+            platform: win
             arch: x64
           - os: macos-13
-            platform: macos
+            platform: mac
             arch: x64
           - os: macos-14
             platform: macos
